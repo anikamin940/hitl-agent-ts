@@ -1,0 +1,67 @@
+{
+  "name": "hitl-agent-ts",
+  "version": "1.0.0",
+  "description": "Human-in-the-loop agent workflow orchestrator with approval gates",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./hitl": {
+      "types": "./dist/hitl/index.d.ts",
+      "import": "./dist/hitl/index.js"
+    }
+  },
+  "scripts": {
+    "prepublishOnly": "npm run build",
+    "build": "node ./node_modules/typescript/lib/tsc.js",
+    "dev": "tsx watch src/index.ts",
+    "dev:api": "tsx watch src/api/server.ts",
+    "start": "node dist/index.js",
+    "start:api": "node dist/api/server.js",
+    "cli": "tsx src/cli/index.ts",
+    "test": "node ./node_modules/vitest/vitest.mjs run",
+    "test:watch": "node ./node_modules/vitest/vitest.mjs",
+    "test:integration": "node ./node_modules/vitest/vitest.mjs run tests/integration.test.ts",
+    "test:timeout": "node ./node_modules/vitest/vitest.mjs run tests/timeout.test.ts",
+    "test:sqlite": "node ./node_modules/vitest/vitest.mjs run tests/sqlite.test.ts",
+    "test:runtime": "node ./node_modules/vitest/vitest.mjs run tests/runtime.test.ts",
+    "lint": "node ./node_modules/typescript/lib/tsc.js --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "hitl",
+    "human-in-the-loop",
+    "workflow",
+    "agent",
+    "approval",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    ".env.example"
+  ],
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.5",
+    "@types/pg": "^8.11.10",
+    "@types/sql.js": "^1.4.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
